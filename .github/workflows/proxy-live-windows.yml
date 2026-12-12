@@ -58,14 +58,14 @@ jobs:
       - name: Set version
         shell: bash
         run: |
-          sed -i 's/^version: .*/version: 0.9.6-pre.3+live1/' pubspec.yaml
+          sed -i 's/^version: .*/version: 0.9.6-pre.3+1/' pubspec.yaml
 
       - name: Install dependencies
         run: flutter pub get
 
       - name: Build Windows package
         shell: bash
-        run: dart tool/package.dart windows -v
+        run: dart tool/package.dart windows -v --tag v0.9.6-pre.3+1
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
